@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موقع الأمن السيبراني</title>
+<style>
+  body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin:0; padding:0; }
+  header { background: #1a1a1a; color: #fff; padding: 1rem; text-align: center; }
+  nav a { color: #fff; margin: 0 1rem; text-decoration: none; }
+  .container { max-width: 800px; margin: 2rem auto; background: #fff; padding: 2rem; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+  h2 { color: #333; }
+  .question { margin-bottom: 1.5rem; }
+  button { background: #1a73e8; color: #fff; border: none; padding: 0.5rem 1rem; cursor: pointer; border-radius: 4px; }
+  button:hover { background: #155ab6; }
+  .result { margin-top: 1rem; font-weight: bold; color: green; }
+  article { margin-bottom: 1.5rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>موقع الأمن السيبراني</h1>
+  <nav>
+    <a href="#home">الرئيسية</a>
+    <a href="#quiz">الاختبارات</a>
+    <a href="#articles">مقالات</a>
+    <a href="#bot">تحميل البوت</a>
+  </nav>
+</header>
+
+<div class="container" id="home">
+  <h2>مرحباً بك في موقع الأمن السيبراني</h2>
+  <p>هذا الموقع يساعدك على اختبار معلوماتك السيبرانية وقراءة مقالات قصيرة عن الأمن السيبراني.</p>
+</div>
+
+<div class="container" id="quiz">
+  <h2>اختبار سريع</h2>
+  <div id="quiz-container">
+    <div class="question">
+      <p>1. ماذا يعني CIA في الأمن السيبراني؟</p>
+      <input type="radio" name="q1" value="wrong"> Control, Inspect, Analyze<br>
+      <input type="radio" name="q1" value="correct"> Confidentiality, Integrity, Availability<br>
+      <input type="radio" name="q1" value="wrong"> Connect, Identify, Authenticate
+    </div>
+    <div class="question">
+      <p>2. ما هو الفيروس الحاسوبي؟</p>
+      <input type="radio" name="q2" value="correct"> برنامج ضار يضر الجهاز أو البيانات<br>
+      <input type="radio" name="q2" value="wrong"> برنامج لتسريع الجهاز<br>
+      <input type="radio" name="q2" value="wrong"> نظام تشغيل جديد
+    </div>
+    <div class="question">
+      <p>3. ماذا يعني Phishing؟</p>
+      <input type="radio" name="q3" value="wrong"> نوع من الألعاب<br>
+      <input type="radio" name="q3" value="correct"> محاولة سرقة المعلومات الشخصية عبر رسائل مزيفة<br>
+      <input type="radio" name="q3" value="wrong"> تقنية تشفير جديدة
+    </div>
+    <button onclick="submitQuiz()">أرسل الإجابات</button>
+    <p class="result" id="result"></p>
+  </div>
+</div>
+
+<div class="container" id="articles">
+  <h2>مقالات قصيرة</h2>
+  <article>
+    <h3>كلمات السر القوية</h3>
+    <p>استخدم دائماً كلمات سر معقدة وفريدة لكل حساب، وفعّل المصادقة الثنائية حيثما أمكن.</p>
+  </article>
+  <article>
+    <h3>تجنب Phishing</h3>
+    <p>لا تضغط على روابط أو تفتح مرفقات رسائل غير معروفة أو مشبوهة.</p>
+  </article>
+</div>
+
+<div class="container" id="bot">
+  <h2>تحميل البوت الشامل</h2>
+  <p>اضغط الزر أدناه لتحميل البوت الشامل لجميع المنصات (Telegram, Discord, GitHub, Web).</p>
+  <a href="https://sandbox:/mnt/data/multi-bot.zip" download>
+    <button>تحميل البوت</button>
+  </a>
+</div>
+
+<script>
+function submitQuiz() {
+  let score = 0;
+  const answers = ['correct','correct','correct'];
+  for(let i=1;i<=3;i++){
+    const selected = document.querySelector('input[name="q'+i+'"]:checked');
+    if(selected && selected.value === answers[i-1]){
+      score++;
+    }
+  }
+  document.getElementById('result').innerText = 'لقد حصلت على '+score+' من 3 نقاط';
+}
+</script>
+
+</body>
+</html>
